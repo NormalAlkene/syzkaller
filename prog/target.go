@@ -432,7 +432,7 @@ func (target *Target) UpdateGlobs(globFiles map[string][]string) {
 func requiredGlobs(pattern string) []string {
 	var res []string
 	for tok := range strings.SplitSeq(pattern, ":") {
-		if tok[0] != '-' {
+		if tok != "" && tok[0] != '-' {
 			res = append(res, tok)
 		}
 	}
@@ -443,7 +443,7 @@ func populateGlob(pattern string, globFiles map[string][]string, allow func(stri
 	files := make(map[string]bool)
 	parts := strings.Split(pattern, ":")
 	for _, tok := range parts {
-		if tok[0] != '-' {
+		if tok != "" && tok[0] != '-' {
 			for _, file := range globFiles[tok] {
 				if allow(file) {
 					files[file] = true
@@ -452,7 +452,7 @@ func populateGlob(pattern string, globFiles map[string][]string, allow func(stri
 		}
 	}
 	for _, tok := range parts {
-		if tok[0] == '-' {
+		if tok != "" && tok[0] != '-' {
 			delete(files, tok[1:])
 		}
 	}
