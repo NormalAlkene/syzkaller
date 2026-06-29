@@ -452,7 +452,7 @@ func populateGlob(pattern string, globFiles map[string][]string, allow func(stri
 		}
 	}
 	for _, tok := range parts {
-		if tok != "" && tok[0] != '-' {
+		if tok != "" && tok[0] == '-' {
 			delete(files, tok[1:])
 		}
 	}

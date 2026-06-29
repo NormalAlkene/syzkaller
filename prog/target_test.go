@@ -4,6 +4,7 @@
 package prog
 
 import (
+	"math/rand"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -73,4 +74,26 @@ func TestUpdateGlobsAllowFilePath(t *testing.T) {
 		"/sys/**/*": {"/sys/bus/pci/drivers_probe"},
 	})
 	assert.Empty(t, globBuf.Values)
+}
+
+func TestEmptyGlobGenerateAndMutate(t *testing.T) {
+	target, err := GetTarget("linux", "amd64")
+	assert.NoError(t, err)
+	r := newRand(target, rand.NewSource(0))
+	s := newState(target, nil, nil)
+	typ := &BufferType{
+		TypeCommon: TypeCommon{
+			IsVarlen: true,
+		},
+		Kind: BufferGlob,
+	}
+	typ.setRef(1)
+
+	generated, _ := typ.generate(r, s, DirIn)
+	assert.Empty(t, generated.(*DataArg).Data())
+
+	arg := MakeDataArg(typ, DirIn, []byte("/tmp/not-a-glob-match"))
+	_, retry, _ := typ.mutate(r, s, arg, ArgCtx{})
+	assert.False(t, retry)
+	assert.Empty(t, arg.Data())
 }
