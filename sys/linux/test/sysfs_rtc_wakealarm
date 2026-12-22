@@ -1,0 +1,10 @@
+# requires: manual
+# Identity target: /dev/rtc0 == /sys/class/rtc/rtc0/wakealarm.
+# The relative alarm write intentionally hits the active-alarm -EBUSY path;
+# writing 0 then exercises the clear/cleanup path.
+r0 = openat$auto_rtc_dev_fops_dev(0xffffffffffffff9c, &AUTO='/dev/rtc0\x00', 0x2, 0x0)
+ioctl$auto_RTC_WKALM_SET(r0, AUTO, &AUTO={0x1, 0x0, {0x0, 0x0, 0x0, 0x1, 0x0, 0x7e, 0x0, 0x0, 0x0}})
+syz_write_attr_fd$dev_attr_wakealarm_ec65986f64(&AUTO='/sys/class/rtc/rtc0/wakealarm\x00', &AUTO='+60', AUTO, r0)
+syz_write_attr_fd$dev_attr_wakealarm_ec65986f64(&AUTO='/sys/class/rtc/rtc0/wakealarm\x00', &AUTO='0', AUTO, r0)
+ioctl$auto_RTC_WKALM_SET(r0, AUTO, &AUTO={0x1, 0x0, {0x0, 0x0, 0x0, 0x1, 0x0, 0x7e, 0x0, 0x0, 0x0}})
+syz_write_attr_fd$dev_attr_wakealarm_ec65986f64(&AUTO='/sys/class/rtc/rtc0/wakealarm\x00', &AUTO='0', AUTO, r0)

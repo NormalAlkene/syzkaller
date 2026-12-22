@@ -1,0 +1,14 @@
+# requires: manual (a generated F2FS image and CAP_SYS_ADMIN)
+# Identity target: r0's mounted f2fs_sb_info == /sys/fs/f2fs/<uuid>/*.
+# Sysfs GC tuning is changed before the direct GC ioctls; checkpoint then runs
+# with the same superblock after the GC state transition.
+r0 = syz_mount_image$f2fs(&AUTO='f2fs\x00', &AUTO='./f2fs\x00', 0x0, &AUTO, 0x1, AUTO, &AUTO)
+syz_write_attr$f2fs_attr_gc_urgent_sleep_time_7f1f065f81(&AUTO='/sys/fs/f2fs/*/gc_urgent_sleep_time\x00', &AUTO=0x0, AUTO)
+syz_write_attr$f2fs_attr_gc_min_sleep_time_23304fe56d(&AUTO='/sys/fs/f2fs/*/gc_min_sleep_time\x00', &AUTO=0x0, AUTO)
+syz_write_attr$f2fs_attr_gc_max_sleep_time_c7287e3842(&AUTO='/sys/fs/f2fs/*/gc_max_sleep_time\x00', &AUTO=0x3e8, AUTO)
+syz_write_attr$f2fs_attr_gc_idle_f72372e0d3(&AUTO='/sys/fs/f2fs/*/gc_idle\x00', &AUTO=0x1, AUTO)
+ioctl$F2FS_IOC_GARBAGE_COLLECT(r0, AUTO, &AUTO)
+ioctl$F2FS_IOC_GARBAGE_COLLECT_RANGE(r0, AUTO, &AUTO)
+syz_write_attr$f2fs_attr_lock_duration_priority_a5bf6e0f39(&AUTO='/sys/fs/f2fs/*/lock_duration_priority\x00', &AUTO=0x78, AUTO)
+syz_write_attr$f2fs_attr_adjust_lock_priority_803245a21a(&AUTO='/sys/fs/f2fs/*/adjust_lock_priority\x00', &AUTO=0x1, AUTO)
+ioctl$F2FS_IOC_WRITE_CHECKPOINT(r0, AUTO, AUTO)

@@ -1,0 +1,10 @@
+# requires: manual (a generated, writable Btrfs image)
+# Identity target: r0's mounted superblock == /sys/fs/btrfs/<uuid>/label.
+# Both paths use super_lock; SETFSLABEL commits a transaction while sysfs marks
+# NEED_TRANS_COMMIT. The final GETFSLABEL observes the rollback/commit result.
+r0 = syz_mount_image$btrfs(&AUTO='btrfs\x00', &AUTO='./btrfs\x00', 0x0, &AUTO, 0x1, AUTO, &AUTO)
+syz_write_attr$btrfs_attr__label_36cb464087(&AUTO='/sys/fs/btrfs/*/label\x00', &AUTO='syz-seed', AUTO)
+ioctl$FS_IOC_GETFSLABEL(r0, AUTO, &AUTO)
+ioctl$FS_IOC_SETFSLABEL(r0, AUTO, &AUTO)
+syz_write_attr$btrfs_attr__label_36cb464087(&AUTO='/sys/fs/btrfs/*/label\x00', &AUTO='rollback-check', AUTO)
+ioctl$FS_IOC_GETFSLABEL(r0, AUTO, &AUTO)

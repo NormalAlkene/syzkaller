@@ -1,0 +1,13 @@
+# requires: manual (an i2c adapter and a harmless address, here 0x50)
+# Identity target: /dev/i2c-0 == /sys/bus/i2c/devices/i2c-0/*.
+# new_device creates a tracked userspace client. I2C_SLAVE then sees the
+# address as busy; FORCE bypasses that check. delete_device only removes the
+# sysfs-created client, after which the old fd is deliberately reused.
+r0 = syz_open_dev$I2C(&AUTO='/dev/i2c-#\x00', 0x0, 0x0)
+syz_write_attr$dev_attr_new_device_a932d7aa5c(&AUTO='/sys/bus/i2c/devices/i2c-0/new_device\x00', &AUTO='dummy 0x50', AUTO)
+ioctl$I2C_SLAVE(r0, AUTO, 0x50)
+ioctl$I2C_SLAVE_FORCE(r0, AUTO, 0x50)
+ioctl$I2C_PEC(r0, AUTO, 0x1)
+ioctl$I2C_RDWR(r0, AUTO, &AUTO)
+syz_write_attr$dev_attr_delete_device_bab4115291(&AUTO='/sys/bus/i2c/devices/i2c-0/delete_device\x00', &AUTO=0x50, AUTO)
+ioctl$I2C_SLAVE(r0, AUTO, 0x50)

@@ -1,0 +1,12 @@
+# requires: manual (a generated XFS image in a disposable guest)
+# Identity target: r0's mounted xfs_mount == /sys/fs/xfs/<uuid>/*.
+# Error policy is changed through sysfs, then injected/cleared through ioctls;
+# GOINGDOWN is intentionally last because it transitions the same mount into
+# shutdown and invalidates later filesystem operations.
+r0 = syz_mount_image$xfs(&AUTO='xfs\x00', &AUTO='./xfs\x00', 0x0, &AUTO, 0x1, AUTO, &AUTO)
+syz_write_attr$xfs_sysfs_attr_max_retries_978b595a7a(&AUTO='/sys/fs/xfs/*/error/metadata/*/max_retries\x00', &AUTO=0x1, AUTO)
+syz_write_attr$xfs_sysfs_attr_retry_timeout_seconds_de136c642d(&AUTO='/sys/fs/xfs/*/error/metadata/*/retry_timeout_seconds\x00', &AUTO=0x1, AUTO)
+syz_write_attr$xfs_sysfs_attr_fail_at_unmount_64b1fd2a74(&AUTO='/sys/fs/xfs/*/error/fail_at_unmount\x00', &AUTO=0x0, AUTO)
+ioctl$XFS_IOC_ERROR_INJECTION(r0, AUTO, &AUTO)
+ioctl$XFS_IOC_ERROR_CLEARALL(r0, AUTO)
+ioctl$XFS_IOC_GOINGDOWN(r0, AUTO, &AUTO)

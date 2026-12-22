@@ -1,0 +1,15 @@
+# requires: manual (a generated Btrfs image; CAP_SYS_ADMIN and CAP_SYS_RESOURCE)
+# Identity target: r0's fs_info == /sys/fs/btrfs/<uuid>/quota_override.
+# QUOTA_CTL enable must precede the override bit. Qgroup operations run while
+# enforcement is bypassed, then the bit and quota state are restored.
+r0 = syz_mount_image$btrfs(&AUTO='btrfs\x00', &AUTO='./btrfs\x00', 0x0, &AUTO, 0x1, AUTO, &AUTO)
+ioctl$BTRFS_IOC_QUOTA_CTL(r0, AUTO, &AUTO)
+syz_write_attr$btrfs_attr__quota_override_37fd3483e8(&AUTO='/sys/fs/btrfs/*/quota_override\x00', &AUTO=0x1, AUTO)
+ioctl$BTRFS_IOC_QGROUP_CREATE(r0, AUTO, &AUTO)
+ioctl$BTRFS_IOC_QGROUP_LIMIT(r0, AUTO, &AUTO)
+ioctl$BTRFS_IOC_QGROUP_ASSIGN(r0, AUTO, &AUTO)
+ioctl$BTRFS_IOC_QUOTA_RESCAN(r0, AUTO, &AUTO)
+syz_write_attr$btrfs_attr__quota_override_37fd3483e8(&AUTO='/sys/fs/btrfs/*/quota_override\x00', &AUTO=0x0, AUTO)
+ioctl$BTRFS_IOC_QUOTA_RESCAN_STATUS(r0, AUTO, &AUTO)
+ioctl$BTRFS_IOC_QUOTA_RESCAN_WAIT(r0, AUTO, AUTO)
+ioctl$BTRFS_IOC_QUOTA_CTL(r0, AUTO, &AUTO)

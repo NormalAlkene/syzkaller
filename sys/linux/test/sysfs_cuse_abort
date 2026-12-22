@@ -1,0 +1,8 @@
+# requires: manual (a CUSE server handshake is needed to create /sys/class/cuse/*)
+# Identity target: the /dev/cuse channel opened by r0 owns the class device.
+# The current descriptions expose FUSE_INIT but not a dedicated CUSE_INIT
+# reply, so this is a lifetime probe, not a complete CUSE device constructor.
+r0 = openat$auto_fuse_dev_operations_fuse_i(0xffffffffffffff9c, &AUTO='/dev/cuse\x00', 0x2, 0x0)
+syz_write_attr$dev_attr_abort_a698d25f12(&AUTO='/sys/class/cuse/*/abort\x00', &AUTO='1', AUTO)
+read$auto_fuse_dev_operations_fuse_i(r0, &AUTO, 0x1000)
+close(r0)

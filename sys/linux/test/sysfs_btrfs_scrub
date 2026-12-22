@@ -1,0 +1,12 @@
+# requires: manual (a generated Btrfs image and CAP_SYS_ADMIN)
+# Identity target: r0's mounted fs_info/devid == /sys/fs/btrfs/<uuid>/devinfo/<devid>.
+# Replace the final image argument with a generated Btrfs image and use the
+# matching devid in the sysfs glob. The speed write precedes SCRUB; progress is
+# read before CANCEL, then SCRUB is retried.
+r0 = syz_mount_image$btrfs(&AUTO='btrfs\x00', &AUTO='./btrfs\x00', 0x0, &AUTO, 0x1, AUTO, &AUTO)
+syz_write_attr$btrfs_attr_devid_scrub_speed_max_88a4310f90(&AUTO='/sys/fs/btrfs/*/devinfo/*/scrub_speed_max\x00', &AUTO='1048576', AUTO)
+ioctl$BTRFS_IOC_SCRUB(r0, AUTO, &AUTO)
+ioctl$BTRFS_IOC_SCRUB_PROGRESS(r0, AUTO, &AUTO)
+ioctl$BTRFS_IOC_SCRUB_CANCEL(r0, AUTO, AUTO)
+ioctl$BTRFS_IOC_SCRUB_PROGRESS(r0, AUTO, &AUTO)
+ioctl$BTRFS_IOC_SCRUB(r0, AUTO, &AUTO)

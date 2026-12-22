@@ -1,0 +1,8 @@
+# requires: manual (a firmware class helper must expose the selected object)
+# Identity target: generic firmware data/loading paths under one firmware object.
+# loading=0 commits; loading=-1 exercises fw_load_abort() rollback.
+r0 = openat$auto_generic(0xffffffffffffff9c, &AUTO='/sys/devices/platform/regulatory.0/firmware/regulatory.db/data\x00', 0x2, 0x0)
+write(r0, &AUTO='firmware-bytes', 0xe)
+syz_write_attr$dev_attr_loading_ed6c11fbe0(&AUTO='/sys/class/firmware/*/loading\x00', &AUTO=0x0, AUTO)
+syz_write_attr$dev_attr_loading_ed6c11fbe0(&AUTO='/sys/class/firmware/*/loading\x00', &AUTO=0xffffffff, AUTO)
+close(r0)

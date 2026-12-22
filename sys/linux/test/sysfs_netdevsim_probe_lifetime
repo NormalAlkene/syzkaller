@@ -1,0 +1,13 @@
+# requires: manual (CONFIG_NETDEVSIM/DEVLINK and a disposable guest)
+# Identity target: netdevsim0 == /sys/bus/netdevsim/devices/netdevsim0/*.
+# The exact lore reproducer needs a failed nsim_drv_probe() (for example an
+# injected allocation failure). Without that external trigger this sequence
+# still covers the same new_device -> port operation -> del_device lifetime,
+# including writes after device teardown. The new_port/del_port writes must be
+# raced with probe/remove when testing the NULL-drvdata window.
+syz_write_attr$bus_attr_new_device_31458b4a4d(&AUTO='/sys/bus/netdevsim/new_device\x00', &AUTO=@id_port_queues={0x0, ' ', 0x1, ' ', 0x1}, AUTO)
+syz_write_attr$nsim_bus_dev_new_port_attr_6e806e7ded(&AUTO='/sys/bus/netdevsim/devices/netdevsim0/new_port\x00', &AUTO=@port_only={0x0}, AUTO)
+syz_write_attr$nsim_bus_dev_del_port_attr_af781266ca(&AUTO='/sys/bus/netdevsim/devices/netdevsim0/del_port\x00', &AUTO=0x0, AUTO)
+syz_write_attr$bus_attr_del_device_3d16fedc16(&AUTO='/sys/bus/netdevsim/del_device\x00', &AUTO=0x0, AUTO)
+syz_write_attr$nsim_bus_dev_new_port_attr_6e806e7ded(&AUTO='/sys/bus/netdevsim/devices/netdevsim0/new_port\x00', &AUTO=@port_only={0x0}, AUTO)
+syz_write_attr$nsim_bus_dev_del_port_attr_af781266ca(&AUTO='/sys/bus/netdevsim/devices/netdevsim0/del_port\x00', &AUTO=0x0, AUTO)

@@ -1,0 +1,7 @@
+# requires: manual
+# Identity target: /dev/loop0 == /sys/block/loop0/queue/read_ahead_kb.
+r0 = openat$auto_def_blk_fops_fs(0xffffffffffffff9c, &AUTO='/dev/loop0\x00', 0x0, 0x0)
+ioctl$BLKRASET(r0, AUTO, &AUTO=0x200)
+syz_write_attr_fd$queue_ra_entry_96ee832897_def_blk_fops_fs(&AUTO='/sys/block/loop0/queue/read_ahead_kb\x00', &AUTO=0x400, AUTO, r0)
+ioctl$BLKFRASET(r0, AUTO, &AUTO=0x100)
+syz_write_attr_fd$queue_ra_entry_96ee832897_def_blk_fops_fs(&AUTO='/sys/block/loop0/queue/read_ahead_kb\x00', &AUTO=0x100, AUTO, r0)

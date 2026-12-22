@@ -1,0 +1,22 @@
+# Copyright 2026 syzkaller project authors. All rights reserved.
+# Use of this source code is governed by Apache 2 LICENSE that can be found in the LICENSE file.
+
+include <uapi/linux/fcntl.h>
+
+# Industrial I/O buffer character devices.
+# The /sys/bus/iio/devices/*/buffer attributes and these file operations
+# share the iio_buffer, mlock and unregister lifetime, but syzkaller cannot
+# bind the sysfs glob to a particular /dev/iio:deviceN instance.
+resource fd_iio[fd]
+
+syz_open_dev$iio(dev ptr[in, string["/dev/iio:device#"]], id intptr, flags flags[open_flags]) fd_iio
+
+read$iio(fd fd_iio, data ptr[out, array[int8]], len bytesize[data])
+write$iio(fd fd_iio, data ptr[in, array[int8]], len bytesize[data])
+poll$iio(fds ptr[inout, array[pollfd_iio]], nfds len[fds], timeout int32)
+
+pollfd_iio {
+	fd	fd_iio
+	events	flags[pollfd_events, int16]
+	revents	const[0, int16]
+}

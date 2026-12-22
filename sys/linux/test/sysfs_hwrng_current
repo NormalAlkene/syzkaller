@@ -1,0 +1,8 @@
+# requires: manual (at least two registered hwrng providers make the switch visible)
+# Identity target: /dev/hwrng reads the global current_rng selected by sysfs.
+r0 = openat$auto_rng_chrdev_ops_core(0xffffffffffffff9c, &AUTO='/dev/hwrng\x00', 0x0, 0x0)
+read$auto_rng_chrdev_ops_core(r0, &AUTO, 0x100)
+syz_write_attr_fd$dev_attr_rng_current_269b1dbb99(&AUTO='/sys/class/misc/hw_random/rng_current\x00', &AUTO='none', AUTO, r0)
+read$auto_rng_chrdev_ops_core(r0, &AUTO, 0x100)
+syz_write_attr_fd$dev_attr_rng_quality_7011ae5d6e(&AUTO='/sys/class/misc/hw_random/rng_quality\x00', &AUTO=0x400, AUTO, r0)
+close(r0)

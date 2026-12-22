@@ -1,0 +1,15 @@
+# requires: manual (CONFIG_COMEDI plus a configured legacy comedi device)
+# Identity target: /dev/comedi0 == /sys/class/comedi/comedi0/*.
+# The first resize is idle; COMEDI_CMD makes the subdevice busy, so the next
+# resize is intentionally expected to return -EBUSY. BUFINFO/CANCEL exercises
+# the attach_lock and busy-to-nonbusy transition before a final resize.
+r0 = openat$comedi(0xffffffffffffff9c, &AUTO='/dev/comedi0\x00', 0x0, 0x0)
+syz_write_attr_fd$dev_attr_max_read_buffer_kb_68d7e52047(&AUTO='/sys/class/comedi/comedi0/max_read_buffer_kb\x00', &AUTO=0x40, AUTO, r0)
+syz_write_attr_fd$dev_attr_read_buffer_kb_f2fb6180f5(&AUTO='/sys/class/comedi/comedi0/read_buffer_kb\x00', &AUTO=0x10, AUTO, r0)
+ioctl$COMEDI_BUFCONFIG(r0, AUTO, &AUTO={0x0, 0x0, 0x10000, 0x4000, ''})
+ioctl$COMEDI_CMD(r0, AUTO, &AUTO)
+syz_write_attr_fd$dev_attr_read_buffer_kb_f2fb6180f5(&AUTO='/sys/class/comedi/comedi0/read_buffer_kb\x00', &AUTO=0x20, AUTO, r0)
+ioctl$COMEDI_BUFINFO(r0, AUTO, &AUTO)
+ioctl$COMEDI_CANCEL(r0, AUTO)
+ioctl$COMEDI_BUFINFO(r0, AUTO, &AUTO)
+ioctl$COMEDI_BUFCONFIG(r0, AUTO, &AUTO={0x0, 0x0, 0x10000, 0x8000, ''})

@@ -1,0 +1,12 @@
+# requires: manual (a framebuffer device, preferably /dev/fb0 in a disposable VM)
+# Identity target: /dev/fb0 == /sys/class/graphics/fb0/*.
+# PUT_VSCREENINFO/PAN/BLANK and the sysfs stores all take console_lock plus
+# lock_fb_info; modes is intentionally included for its old-modelist rollback.
+r0 = openat$auto_fb_fops_fb_chrdev(0xffffffffffffff9c, &AUTO='/dev/fb0\x00', 0x2, 0x0)
+syz_write_attr_fd$dev_attr_bits_per_pixel_752d77aa47(&AUTO='/sys/class/graphics/fb0/bits_per_pixel\x00', &AUTO=0x10, AUTO, r0)
+ioctl$auto_FBIOPUT_VSCREENINFO(r0, AUTO, &AUTO)
+syz_write_attr_fd$dev_attr_pan_3f345ad889(&AUTO='/sys/class/graphics/fb0/pan\x00', &AUTO={0x0, ',', 0x0}, AUTO, r0)
+ioctl$auto_FBIOPAN_DISPLAY(r0, AUTO, &AUTO)
+syz_write_attr_fd$dev_attr_blank_c75c01690b(&AUTO='/sys/class/graphics/fb0/blank\x00', &AUTO=0x4, AUTO, r0)
+ioctl$auto_FBIOBLANK(r0, AUTO, &AUTO)
+syz_write_attr_fd$dev_attr_modes_916050f14b(&AUTO='/sys/class/graphics/fb0/modes\x00', &AUTO, AUTO, r0)

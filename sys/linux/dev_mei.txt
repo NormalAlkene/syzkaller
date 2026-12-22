@@ -1,0 +1,22 @@
+# Copyright 2026 syzkaller project authors. All rights reserved.
+# Use of this source code is governed by Apache 2 LICENSE that can be found in the LICENSE file.
+
+include <uapi/linux/fcntl.h>
+
+# Intel Management Engine Interface character devices.
+# The /sys/class/mei/mei*/tx_queue_limit attribute and these file operations
+# use the same mei_device and device_lock, but syzkaller cannot bind the glob
+# path to a particular /dev/meiN instance.
+resource fd_mei[fd]
+
+syz_open_dev$mei(dev ptr[in, string["/dev/mei#"]], id intptr, flags flags[open_flags]) fd_mei
+
+read$mei(fd fd_mei, data ptr[out, array[int8]], len bytesize[data])
+write$mei(fd fd_mei, data ptr[in, array[int8]], len bytesize[data])
+poll$mei(fds ptr[inout, array[pollfd_mei]], nfds len[fds], timeout int32)
+
+pollfd_mei {
+	fd	fd_mei
+	events	flags[pollfd_events, int16]
+	revents	const[0, int16]
+}

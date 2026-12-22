@@ -1,0 +1,9 @@
+# requires: manual
+r0 = openat$auto_def_blk_fops_fs(0xffffffffffffff9c, &AUTO='/dev/loop0\x00', 0x0, 0x0)
+ioctl$BLKTRACESETUP(r0, AUTO, &AUTO={'', 0x0, 0x1000, 0x2, 0x0, 0x0, 0x0})
+syz_write_attr_fd$dev_attr_enable_4091e34e11_def_blk_fops_fs(&AUTO='/sys/block/loop0/trace/enable\x00', &AUTO=0x0, AUTO, r0)
+ioctl$BLKTRACESTART(r0, AUTO, AUTO)
+ioctl$BLKTRACETEARDOWN(r0, AUTO, AUTO)
+syz_write_attr_fd$dev_attr_enable_4091e34e11_def_blk_fops_fs(&AUTO='/sys/block/loop0/trace/enable\x00', &AUTO=0x1, AUTO, r0)
+ioctl$BLKTRACESTOP(r0, AUTO, AUTO)
+syz_write_attr_fd$dev_attr_enable_4091e34e11_def_blk_fops_fs(&AUTO='/sys/block/loop0/trace/enable\x00', &AUTO=0x0, AUTO, r0)

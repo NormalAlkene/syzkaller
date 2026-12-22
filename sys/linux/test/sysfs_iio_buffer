@@ -1,0 +1,17 @@
+# requires: manual (a registered buffered IIO device at /dev/iio:device0)
+# Identity target (manual binding): /dev/iio:device0 and
+# /sys/bus/iio/devices/iio:device0/buffer/*.
+# The program uses /dev/iio:device# plus sysfs globs; replace/check both with
+# the same device number before a hardware run.
+# Buffer sizing and enable are changed around the same fd's read/write lifetime;
+# active buffers are expected to reject length/watermark changes with -EBUSY.
+r0 = syz_open_dev$iio(&AUTO='/dev/iio:device#\x00', 0x0, 0x2)
+syz_write_attr$dev_attr_length_6b9106d009(&AUTO='/sys/bus/iio/devices/*/buffer/length\x00', &AUTO=0x1, AUTO)
+syz_write_attr$dev_attr_watermark_46c4b587b6(&AUTO='/sys/bus/iio/devices/*/buffer/watermark\x00', &AUTO=0x1, AUTO)
+syz_write_attr$dev_attr_enable_e7eea99346(&AUTO='/sys/bus/iio/devices/*/buffer/enable\x00', &AUTO='1\x00', AUTO)
+poll$iio(&AUTO=[{r0, 0x5, 0x0}], 0x1, 0x0)
+read$iio(r0, &AUTO, 0x100)
+write$iio(r0, &AUTO, 0x100)
+syz_write_attr$dev_attr_length_6b9106d009(&AUTO='/sys/bus/iio/devices/*/buffer/length\x00', &AUTO=0x2, AUTO)
+syz_write_attr$dev_attr_enable_e7eea99346(&AUTO='/sys/bus/iio/devices/*/buffer/enable\x00', &AUTO='0\x00', AUTO)
+close(r0)

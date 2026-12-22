@@ -1,0 +1,8 @@
+# requires: manual
+# Identity target: /dev/bus/usb/001/001 == /sys/bus/usb/devices/usb1/*.
+# The final SETCONFIGURATION is intentionally after deauthorization.
+r0 = openat$auto_usbdev_file_operations_usb(0xffffffffffffff9c, &AUTO='/dev/bus/usb/001/001\x00', 0x0, 0x0)
+syz_write_attr_fd$dev_attr_bConfigurationValue_3264ee3895_usbdev_file_operations_usb(&AUTO='/sys/bus/usb/devices/usb1/bConfigurationValue\x00', &AUTO=0x1, AUTO, r0)
+ioctl$auto_USBDEVFS_SETCONFIGURATION(r0, AUTO, &AUTO=0x1)
+syz_write_attr_fd$dev_attr_authorized_eeac7f7829_usbdev_file_operations_usb(&AUTO='/sys/bus/usb/devices/usb1/authorized\x00', &AUTO='0\x00', AUTO, r0)
+ioctl$auto_USBDEVFS_SETCONFIGURATION(r0, AUTO, &AUTO=0x1)

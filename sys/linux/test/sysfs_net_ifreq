@@ -1,0 +1,10 @@
+# requires: manual
+# SIOCSIFMTU/SIOCSIFFLAGS/SIOCSIFTXQLEN and /sys/class/net/*/{mtu,flags,tx_queue_len}
+# meet in dev_set_mtu/dev_change_flags/dev_change_tx_queue_len.
+r0 = socket$inet(0x2, 0x2, 0x0)
+ioctl$sock_ifreq(r0, 0x8922, &AUTO={'lo\x00', @ifru_mtu=0x5dc})
+syz_write_attr$dev_attr_mtu_576893d945(&AUTO='/sys/class/net/*/mtu\x00', &AUTO=0x5dc, AUTO)
+ioctl$sock_ifreq(r0, 0x8914, &AUTO={'lo\x00', @ifru_flags=0x1})
+syz_write_attr$dev_attr_flags_3b8d56da89(&AUTO='/sys/class/net/*/flags\x00', &AUTO=0x1, AUTO)
+ioctl$sock_ifreq(r0, 0x8943, &AUTO={'lo\x00', @ifru_ivalue=0x3e8})
+syz_write_attr$dev_attr_tx_queue_len_0e0bb59f8c(&AUTO='/sys/class/net/*/tx_queue_len\x00', &AUTO=0x3e8, AUTO)

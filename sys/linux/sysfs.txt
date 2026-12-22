@@ -6,11 +6,11 @@ dev_attr_uevent_54e370d512_aoe_fops_aoechr_paths = "/sys/class/aoe/discover/ueve
 
 syz_write_attr_fd$dev_attr_uevent_54e370d512_aoe_fops_aoechr(dev_attr ptr[in, glob[dev_attr_uevent_54e370d512_aoe_fops_aoechr_paths]], buf ptr[in, string], len bytesize[buf], fd fd_aoe_fops_aoechr)
 
-dev_attr_uevent_54e370d512_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/uevent"
+dev_attr_uevent_54e370d512_def_blk_fops_fs_paths = "/sys/class/bdi/*/uevent"
 
 syz_write_attr_fd$dev_attr_uevent_54e370d512_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_uevent_54e370d512_def_blk_fops_fs_paths]], buf ptr[in, string], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_uevent_54e370d512_loop_paths = "/sys/class/bdi/7:16/uevent"
+dev_attr_uevent_54e370d512_loop_paths = "/sys/class/bdi/*/uevent"
 
 syz_write_attr_fd$dev_attr_uevent_54e370d512_loop(dev_attr ptr[in, glob[dev_attr_uevent_54e370d512_loop_paths]], buf ptr[in, string], len bytesize[buf], fd fd_loop)
 
@@ -230,7 +230,7 @@ dev_attr_uevent_54e370d512_msr_fops_msr_paths = "/sys/class/msr/msr0/uevent"
 
 syz_write_attr_fd$dev_attr_uevent_54e370d512_msr_fops_msr(dev_attr ptr[in, glob[dev_attr_uevent_54e370d512_msr_fops_msr_paths]], buf ptr[in, string], len bytesize[buf], fd fd_msr_fops_msr)
 
-dev_attr_uevent_54e370d512_msr_paths = "/sys/class/msr/msr2/uevent"
+dev_attr_uevent_54e370d512_msr_paths = "/sys/class/msr/*/uevent"
 
 syz_write_attr_fd$dev_attr_uevent_54e370d512_msr(dev_attr ptr[in, glob[dev_attr_uevent_54e370d512_msr_paths]], buf ptr[in, string], len bytesize[buf], fd fd_msr)
 
@@ -364,7 +364,7 @@ syz_write_attr_fd$dev_attr_algorithm_params_8efdb03a03(dev_attr ptr[in, glob[dev
 
 class_attr_hot_remove_95ebe98cde_paths = "/sys/class/zram-control/hot_remove"
 
-syz_write_attr$class_attr_hot_remove_95ebe98cde(dev_attr ptr[in, glob[class_attr_hot_remove_95ebe98cde_paths]], buf ptr[in, fmtnopad[dec_signed,int32]], len bytesize[buf])
+syz_write_attr$class_attr_hot_remove_95ebe98cde(dev_attr ptr[in, glob[class_attr_hot_remove_95ebe98cde_paths]], buf ptr[in, fmtnopad[dec_signed,int32[0:2147483647]]], len bytesize[buf])
 
 dev_attr_max_read_buffer_kb_68d7e52047_paths = "/sys/class/comedi/comedi*/max_read_buffer_kb"
 
@@ -462,7 +462,7 @@ param_touch_arbitration_b46275b4fb_paths = "/sys/module/*/parameters/touch_arbit
 
 syz_write_attr$param_touch_arbitration_b46275b4fb(dev_attr ptr[in, glob[param_touch_arbitration_b46275b4fb_paths]], buf ptr[in, string[param_touch_arbitration_b46275b4fb_vals]], len bytesize[buf])
 
-dev_attr_current_trigger_4a08e97781_paths = "/sys/bus/iio/devices/iio:device*/trigger/current_trigger"
+dev_attr_current_trigger_4a08e97781_paths = "/sys/bus/iio/devices/*/trigger/current_trigger"
 
 syz_write_attr$dev_attr_current_trigger_4a08e97781(dev_attr ptr[in, glob[dev_attr_current_trigger_4a08e97781_paths]], buf ptr[in, string], len bytesize[buf])
 
@@ -640,11 +640,11 @@ syz_write_attr$btrfs_attr_space_info_bg_reclaim_threshold_5c97e520e7(dev_attr pt
 
 btrfs_attr_space_info_dynamic_reclaim_8e236e92fe_paths = "/sys/fs/btrfs/*/allocation/*/dynamic_reclaim"
 
-syz_write_attr$btrfs_attr_space_info_dynamic_reclaim_8e236e92fe(dev_attr ptr[in, glob[btrfs_attr_space_info_dynamic_reclaim_8e236e92fe_paths]], buf ptr[in, fmtnopad[dec, int32]], len bytesize[buf])
+syz_write_attr$btrfs_attr_space_info_dynamic_reclaim_8e236e92fe(dev_attr ptr[in, glob[btrfs_attr_space_info_dynamic_reclaim_8e236e92fe_paths]], buf ptr[in, fmtnopad[dec, int32[0:2147483647]]], len bytesize[buf])
 
 btrfs_attr_space_info_periodic_reclaim_ee57f378d4_paths = "/sys/fs/btrfs/*/allocation/*/periodic_reclaim"
 
-syz_write_attr$btrfs_attr_space_info_periodic_reclaim_ee57f378d4(dev_attr ptr[in, glob[btrfs_attr_space_info_periodic_reclaim_ee57f378d4_paths]], buf ptr[in, fmtnopad[dec, int32]], len bytesize[buf])
+syz_write_attr$btrfs_attr_space_info_periodic_reclaim_ee57f378d4(dev_attr ptr[in, glob[btrfs_attr_space_info_periodic_reclaim_ee57f378d4_paths]], buf ptr[in, fmtnopad[dec, int32[0:2147483647]]], len bytesize[buf])
 
 btrfs_attr__label_36cb464087_paths = "/sys/fs/btrfs/*/label"
 
@@ -846,19 +846,19 @@ syz_write_attr$dev_attr_reset_error_counters_1c4e100fde(dev_attr ptr[in, glob[de
 
 edac_pci_attr_check_pci_errors_68731c5649_paths = "/sys/devices/system/edac/pci/check_pci_errors"
 
-syz_write_attr$edac_pci_attr_check_pci_errors_68731c5649(dev_attr ptr[in, glob[edac_pci_attr_check_pci_errors_68731c5649_paths]], buf ptr[in, string], len bytesize[buf])
+syz_write_attr$edac_pci_attr_check_pci_errors_68731c5649(dev_attr ptr[in, glob[edac_pci_attr_check_pci_errors_68731c5649_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 
 edac_pci_attr_edac_pci_log_pe_8cb85cc282_paths = "/sys/devices/system/edac/pci/edac_pci_log_pe"
 
-syz_write_attr$edac_pci_attr_edac_pci_log_pe_8cb85cc282(dev_attr ptr[in, glob[edac_pci_attr_edac_pci_log_pe_8cb85cc282_paths]], buf ptr[in, string], len bytesize[buf])
+syz_write_attr$edac_pci_attr_edac_pci_log_pe_8cb85cc282(dev_attr ptr[in, glob[edac_pci_attr_edac_pci_log_pe_8cb85cc282_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 
 edac_pci_attr_edac_pci_log_npe_f7ef4bb995_paths = "/sys/devices/system/edac/pci/edac_pci_log_npe"
 
-syz_write_attr$edac_pci_attr_edac_pci_log_npe_f7ef4bb995(dev_attr ptr[in, glob[edac_pci_attr_edac_pci_log_npe_f7ef4bb995_paths]], buf ptr[in, string], len bytesize[buf])
+syz_write_attr$edac_pci_attr_edac_pci_log_npe_f7ef4bb995(dev_attr ptr[in, glob[edac_pci_attr_edac_pci_log_npe_f7ef4bb995_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 
 edac_pci_attr_edac_pci_panic_on_pe_a5a9d6783b_paths = "/sys/devices/system/edac/pci/edac_pci_panic_on_pe"
 
-syz_write_attr$edac_pci_attr_edac_pci_panic_on_pe_a5a9d6783b(dev_attr ptr[in, glob[edac_pci_attr_edac_pci_panic_on_pe_a5a9d6783b_paths]], buf ptr[in, string], len bytesize[buf])
+syz_write_attr$edac_pci_attr_edac_pci_panic_on_pe_a5a9d6783b(dev_attr ptr[in, glob[edac_pci_attr_edac_pci_panic_on_pe_a5a9d6783b_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 
 param_check_pci_errors_e25b56ce99_paths = "/sys/module/*/parameters/check_pci_errors"
 
@@ -1172,7 +1172,7 @@ syz_write_attr$xfs_sysfs_attr_max_retries_978b595a7a(dev_attr ptr[in, glob[xfs_s
 
 xfs_sysfs_attr_retry_timeout_seconds_de136c642d_paths = "/sys/fs/xfs/*/error/metadata/*/retry_timeout_seconds"
 
-syz_write_attr$xfs_sysfs_attr_retry_timeout_seconds_de136c642d(dev_attr ptr[in, glob[xfs_sysfs_attr_retry_timeout_seconds_de136c642d_paths]], buf ptr[in, fmtnopad[dec_signed,int32]], len bytesize[buf])
+syz_write_attr$xfs_sysfs_attr_retry_timeout_seconds_de136c642d(dev_attr ptr[in, glob[xfs_sysfs_attr_retry_timeout_seconds_de136c642d_paths]], buf ptr[in, fmtnopad[dec_signed,int32[-1:86400]]], len bytesize[buf])
 
 xfs_sysfs_attr_fail_at_unmount_64b1fd2a74_paths = "/sys/fs/xfs/*/error/fail_at_unmount"
 
@@ -2753,7 +2753,7 @@ syz_write_attr$advisor_max_pages_to_scan_attr_5dc3bf0b12(dev_attr ptr[in, glob[a
 
 advisor_target_scan_time_attr_9f9c39e738_paths = "/sys/kernel/mm/ksm/advisor_target_scan_time"
 
-syz_write_attr$advisor_target_scan_time_attr_9f9c39e738(dev_attr ptr[in, glob[advisor_target_scan_time_attr_9f9c39e738_paths]], buf ptr[in, fmtnopad[dec,int64]], len bytesize[buf])
+syz_write_attr$advisor_target_scan_time_attr_9f9c39e738(dev_attr ptr[in, glob[advisor_target_scan_time_attr_9f9c39e738_paths]], buf ptr[in, fmtnopad[dec,int64[1:9223372036854775807]]], len bytesize[buf])
 
 dev_attr_carrier_f05345a037_paths = "/sys/class/net/*/carrier"
 
@@ -3227,7 +3227,7 @@ syz_write_attr$param_scsi_logging_level_8736b25d45(dev_attr ptr[in, glob[param_s
 
 dev_attr_bind_38ec226ade_paths = "/sys/class/vtconsole/vtcon*/bind"
 
-syz_write_attr$dev_attr_bind_38ec226ade(dev_attr ptr[in, glob[dev_attr_bind_38ec226ade_paths]], buf ptr[in, string], len bytesize[buf])
+syz_write_attr$dev_attr_bind_38ec226ade(dev_attr ptr[in, glob[dev_attr_bind_38ec226ade_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 
 param_default_utf8_a98310d2fa_paths = "/sys/module/*/parameters/default_utf8"
 
@@ -5154,7 +5154,7 @@ syz_write_attr$param_log_ecn_error_01ff1d86e1(dev_attr ptr[in, glob[param_log_ec
 
 dev_attr_sriov_vf_msix_count_bb1b03c368_paths = "/sys/bus/pci/devices/*/sriov_vf_msix_count"
 
-syz_write_attr$dev_attr_sriov_vf_msix_count_bb1b03c368(dev_attr ptr[in, glob[dev_attr_sriov_vf_msix_count_bb1b03c368_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$dev_attr_sriov_vf_msix_count_bb1b03c368(dev_attr ptr[in, glob[dev_attr_sriov_vf_msix_count_bb1b03c368_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 dev_attr_sriov_numvfs_f83f78c59e_paths = "/sys/bus/pci/devices/*/sriov_numvfs"
 
@@ -5199,7 +5199,7 @@ syz_write_attr$dev_attr_eh_deadline_677bc26785(dev_attr ptr[in, glob[dev_attr_eh
 
 dev_attr_timeout_5766ea1f21_paths = "/sys/bus/scsi/devices/*/timeout"
 
-syz_write_attr_fd$dev_attr_timeout_5766ea1f21(dev_attr ptr[in, glob[dev_attr_timeout_5766ea1f21_paths]], buf ptr[in, fmtnopad[dec_signed, int32]], len bytesize[buf], fd fd_def_blk_fops_fs)
+syz_write_attr_fd$dev_attr_timeout_5766ea1f21(dev_attr ptr[in, glob[dev_attr_timeout_5766ea1f21_paths]], buf ptr[in, fmtnopad[dec_signed, int32[1:2147483647]]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
 dev_attr_eh_timeout_34966df595_paths = "/sys/bus/scsi/devices/*/eh_timeout"
 
@@ -5507,7 +5507,7 @@ syz_write_attr$attr_platform_profile_a9ec0e55a9(dev_attr ptr[in, glob[attr_platf
 
 dev_attr_unload_heads_23d3ea751c_paths = "/sys/class/scsi_device/*/unload_heads"
 
-syz_write_attr$dev_attr_unload_heads_23d3ea751c(dev_attr ptr[in, glob[dev_attr_unload_heads_23d3ea751c_paths]], buf ptr[in, fmtnopad[dec_signed,int32]], len bytesize[buf])
+syz_write_attr$dev_attr_unload_heads_23d3ea751c(dev_attr ptr[in, glob[dev_attr_unload_heads_23d3ea751c_paths]], buf ptr[in, fmtnopad[dec_signed,int32[-2:2147483647]]], len bytesize[buf])
 
 dev_attr_state_700a239dc7_vals = "offline", "online", "online_kernel", "online_movable"
 
@@ -6566,7 +6566,7 @@ syz_write_attr$param_dataserver_timeo_e7e30b2807(dev_attr ptr[in, glob[param_dat
 
 dev_attr_perf_event_mux_interval_ms_87432aeb4b_paths = "/sys/bus/event_source/devices/*/perf_event_mux_interval_ms"
 
-syz_write_attr$dev_attr_perf_event_mux_interval_ms_87432aeb4b(dev_attr ptr[in, glob[dev_attr_perf_event_mux_interval_ms_87432aeb4b_paths]], buf ptr[in, fmtnopad[dec_signed,int32]], len bytesize[buf])
+syz_write_attr$dev_attr_perf_event_mux_interval_ms_87432aeb4b(dev_attr ptr[in, glob[dev_attr_perf_event_mux_interval_ms_87432aeb4b_paths]], buf ptr[in, fmtnopad[dec_signed,int32[1:2147483647]]], len bytesize[buf])
 
 param_pm_test_delay_00c4372314_paths = "/sys/module/*/parameters/pm_test_delay"
 
@@ -6962,7 +6962,7 @@ syz_write_attr$ocfs2_filecheck_attr_set_6ae10c7761(dev_attr ptr[in, glob[ocfs2_f
 
 hibernate_compression_threads_attr_c96fe19526_paths = "/sys/power/hibernate_compression_threads"
 
-syz_write_attr$hibernate_compression_threads_attr_c96fe19526(dev_attr ptr[in, glob[hibernate_compression_threads_attr_c96fe19526_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
+syz_write_attr$hibernate_compression_threads_attr_c96fe19526(dev_attr ptr[in, glob[hibernate_compression_threads_attr_c96fe19526_paths]], buf ptr[in, fmtnopad[dec, int64[1:9223372036854775807]]], len bytesize[buf])
 
 param_backtrace_idle_35a541b396_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
@@ -7352,45 +7352,45 @@ syz_write_attr$param_ModemMode_9f5021f01a(dev_attr ptr[in, glob[param_ModemMode_
 
 dev_attr_early_stop_139fff7e7b_usbdev_file_operations_usb_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_early_stop_139fff7e7b_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/1-0:1.0/usb1-port1/early_stop"
+dev_attr_early_stop_139fff7e7b_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/*/usb1-port1/early_stop"
 
 syz_write_attr_fd$dev_attr_early_stop_139fff7e7b_usbdev_file_operations_usb(dev_attr ptr[in, glob[dev_attr_early_stop_139fff7e7b_usbdev_file_operations_usb_paths]], buf ptr[in, string[dev_attr_early_stop_139fff7e7b_usbdev_file_operations_usb_vals]], len bytesize[buf], fd fd_usbdev_file_operations_usb)
 
 dev_attr_early_stop_139fff7e7b_usbfs_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_early_stop_139fff7e7b_usbfs_paths = "/sys/bus/usb/devices/41-0:1.0/usb41-port1/early_stop"
+dev_attr_early_stop_139fff7e7b_usbfs_paths = "/sys/bus/usb/devices/*/usb41-port1/early_stop"
 
 syz_write_attr_fd$dev_attr_early_stop_139fff7e7b_usbfs(dev_attr ptr[in, glob[dev_attr_early_stop_139fff7e7b_usbfs_paths]], buf ptr[in, string[dev_attr_early_stop_139fff7e7b_usbfs_vals]], len bytesize[buf], fd fd_usbfs)
 
 dev_attr_disable_2d3db172f6_usbdev_file_operations_usb_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_disable_2d3db172f6_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/1-0:1.0/usb1-port1/disable"
+dev_attr_disable_2d3db172f6_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/*/usb1-port1/disable"
 
 syz_write_attr_fd$dev_attr_disable_2d3db172f6_usbdev_file_operations_usb(dev_attr ptr[in, glob[dev_attr_disable_2d3db172f6_usbdev_file_operations_usb_paths]], buf ptr[in, string[dev_attr_disable_2d3db172f6_usbdev_file_operations_usb_vals]], len bytesize[buf], fd fd_usbdev_file_operations_usb)
 
 dev_attr_disable_2d3db172f6_usbfs_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_disable_2d3db172f6_usbfs_paths = "/sys/bus/usb/devices/41-0:1.0/usb41-port1/disable"
+dev_attr_disable_2d3db172f6_usbfs_paths = "/sys/bus/usb/devices/*/usb41-port1/disable"
 
 syz_write_attr_fd$dev_attr_disable_2d3db172f6_usbfs(dev_attr ptr[in, glob[dev_attr_disable_2d3db172f6_usbfs_paths]], buf ptr[in, string[dev_attr_disable_2d3db172f6_usbfs_vals]], len bytesize[buf], fd fd_usbfs)
 
-dev_attr_quirks_8fa9ca4c3a_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/1-0:1.0/usb1-port1/quirks"
+dev_attr_quirks_8fa9ca4c3a_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/*/usb1-port1/quirks"
 
 syz_write_attr_fd$dev_attr_quirks_8fa9ca4c3a_usbdev_file_operations_usb(dev_attr ptr[in, glob[dev_attr_quirks_8fa9ca4c3a_usbdev_file_operations_usb_paths]], buf ptr[in, fmt[hex, int32]], len bytesize[buf], fd fd_usbdev_file_operations_usb)
 
-dev_attr_quirks_8fa9ca4c3a_usbfs_paths = "/sys/bus/usb/devices/41-0:1.0/usb41-port1/quirks"
+dev_attr_quirks_8fa9ca4c3a_usbfs_paths = "/sys/bus/usb/devices/*/usb41-port1/quirks"
 
 syz_write_attr_fd$dev_attr_quirks_8fa9ca4c3a_usbfs(dev_attr ptr[in, glob[dev_attr_quirks_8fa9ca4c3a_usbfs_paths]], buf ptr[in, fmt[hex, int32]], len bytesize[buf], fd fd_usbfs)
 
 dev_attr_usb3_lpm_permit_b93da86f36_usbdev_file_operations_usb_vals = "0", "u1", "u2", "u1_u2"
 
-dev_attr_usb3_lpm_permit_b93da86f36_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/34-0:1.0/usb34-port1/usb3_lpm_permit"
+dev_attr_usb3_lpm_permit_b93da86f36_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/*/usb34-port1/usb3_lpm_permit"
 
 syz_write_attr_fd$dev_attr_usb3_lpm_permit_b93da86f36_usbdev_file_operations_usb(dev_attr ptr[in, glob[dev_attr_usb3_lpm_permit_b93da86f36_usbdev_file_operations_usb_paths]], buf ptr[in, string[dev_attr_usb3_lpm_permit_b93da86f36_usbdev_file_operations_usb_vals]], len bytesize[buf], fd fd_usbdev_file_operations_usb)
 
 dev_attr_usb3_lpm_permit_b93da86f36_usbfs_vals = "0", "u1", "u2", "u1_u2"
 
-dev_attr_usb3_lpm_permit_b93da86f36_usbfs_paths = "/sys/bus/usb/devices/42-0:1.0/usb42-port1/usb3_lpm_permit"
+dev_attr_usb3_lpm_permit_b93da86f36_usbfs_paths = "/sys/bus/usb/devices/*/usb42-port1/usb3_lpm_permit"
 
 syz_write_attr_fd$dev_attr_usb3_lpm_permit_b93da86f36_usbfs(dev_attr ptr[in, glob[dev_attr_usb3_lpm_permit_b93da86f36_usbfs_paths]], buf ptr[in, string[dev_attr_usb3_lpm_permit_b93da86f36_usbfs_vals]], len bytesize[buf], fd fd_usbfs)
 
@@ -7857,67 +7857,67 @@ param_always_kmsg_dump_96f73176b5_paths = "/sys/module/*/parameters/always_kmsg_
 
 syz_write_attr$param_always_kmsg_dump_96f73176b5(dev_attr ptr[in, glob[param_always_kmsg_dump_96f73176b5_paths]], buf ptr[in, string[param_always_kmsg_dump_96f73176b5_vals]], len bytesize[buf])
 
-dev_attr_read_ahead_kb_370be35ff0_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/read_ahead_kb"
+dev_attr_read_ahead_kb_370be35ff0_def_blk_fops_fs_paths = "/sys/class/bdi/*/read_ahead_kb"
 
 syz_write_attr_fd$dev_attr_read_ahead_kb_370be35ff0_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_read_ahead_kb_370be35ff0_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_read_ahead_kb_370be35ff0_loop_paths = "/sys/class/bdi/7:16/read_ahead_kb"
+dev_attr_read_ahead_kb_370be35ff0_loop_paths = "/sys/class/bdi/*/read_ahead_kb"
 
 syz_write_attr_fd$dev_attr_read_ahead_kb_370be35ff0_loop(dev_attr ptr[in, glob[dev_attr_read_ahead_kb_370be35ff0_loop_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf], fd fd_loop)
 
-dev_attr_min_ratio_96039e179d_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/min_ratio"
+dev_attr_min_ratio_96039e179d_def_blk_fops_fs_paths = "/sys/class/bdi/*/min_ratio"
 
 syz_write_attr_fd$dev_attr_min_ratio_96039e179d_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_min_ratio_96039e179d_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64[0:100]]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_min_ratio_96039e179d_loop_paths = "/sys/class/bdi/7:16/min_ratio"
+dev_attr_min_ratio_96039e179d_loop_paths = "/sys/class/bdi/*/min_ratio"
 
 syz_write_attr_fd$dev_attr_min_ratio_96039e179d_loop(dev_attr ptr[in, glob[dev_attr_min_ratio_96039e179d_loop_paths]], buf ptr[in, fmtnopad[dec, int64[0:100]]], len bytesize[buf], fd fd_loop)
 
-dev_attr_min_ratio_fine_77bfa01027_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/min_ratio_fine"
+dev_attr_min_ratio_fine_77bfa01027_def_blk_fops_fs_paths = "/sys/class/bdi/*/min_ratio_fine"
 
 syz_write_attr_fd$dev_attr_min_ratio_fine_77bfa01027_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_min_ratio_fine_77bfa01027_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64[0:1000000]]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_min_ratio_fine_77bfa01027_loop_paths = "/sys/class/bdi/7:16/min_ratio_fine"
+dev_attr_min_ratio_fine_77bfa01027_loop_paths = "/sys/class/bdi/*/min_ratio_fine"
 
 syz_write_attr_fd$dev_attr_min_ratio_fine_77bfa01027_loop(dev_attr ptr[in, glob[dev_attr_min_ratio_fine_77bfa01027_loop_paths]], buf ptr[in, fmtnopad[dec, int64[0:1000000]]], len bytesize[buf], fd fd_loop)
 
-dev_attr_max_ratio_0e142c6d09_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/max_ratio"
+dev_attr_max_ratio_0e142c6d09_def_blk_fops_fs_paths = "/sys/class/bdi/*/max_ratio"
 
 syz_write_attr_fd$dev_attr_max_ratio_0e142c6d09_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_max_ratio_0e142c6d09_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64[0:100]]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_max_ratio_0e142c6d09_loop_paths = "/sys/class/bdi/7:16/max_ratio"
+dev_attr_max_ratio_0e142c6d09_loop_paths = "/sys/class/bdi/*/max_ratio"
 
 syz_write_attr_fd$dev_attr_max_ratio_0e142c6d09_loop(dev_attr ptr[in, glob[dev_attr_max_ratio_0e142c6d09_loop_paths]], buf ptr[in, fmtnopad[dec, int64[0:100]]], len bytesize[buf], fd fd_loop)
 
-dev_attr_max_ratio_fine_865948571d_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/max_ratio_fine"
+dev_attr_max_ratio_fine_865948571d_def_blk_fops_fs_paths = "/sys/class/bdi/*/max_ratio_fine"
 
 syz_write_attr_fd$dev_attr_max_ratio_fine_865948571d_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_max_ratio_fine_865948571d_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64[0:1000000]]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_max_ratio_fine_865948571d_loop_paths = "/sys/class/bdi/7:16/max_ratio_fine"
+dev_attr_max_ratio_fine_865948571d_loop_paths = "/sys/class/bdi/*/max_ratio_fine"
 
 syz_write_attr_fd$dev_attr_max_ratio_fine_865948571d_loop(dev_attr ptr[in, glob[dev_attr_max_ratio_fine_865948571d_loop_paths]], buf ptr[in, fmtnopad[dec, int64[0:1000000]]], len bytesize[buf], fd fd_loop)
 
-dev_attr_min_bytes_d07b2f61e2_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/min_bytes"
+dev_attr_min_bytes_d07b2f61e2_def_blk_fops_fs_paths = "/sys/class/bdi/*/min_bytes"
 
 syz_write_attr_fd$dev_attr_min_bytes_d07b2f61e2_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_min_bytes_d07b2f61e2_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_min_bytes_d07b2f61e2_loop_paths = "/sys/class/bdi/7:16/min_bytes"
+dev_attr_min_bytes_d07b2f61e2_loop_paths = "/sys/class/bdi/*/min_bytes"
 
 syz_write_attr_fd$dev_attr_min_bytes_d07b2f61e2_loop(dev_attr ptr[in, glob[dev_attr_min_bytes_d07b2f61e2_loop_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf], fd fd_loop)
 
-dev_attr_max_bytes_8c41edb293_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/max_bytes"
+dev_attr_max_bytes_8c41edb293_def_blk_fops_fs_paths = "/sys/class/bdi/*/max_bytes"
 
 syz_write_attr_fd$dev_attr_max_bytes_8c41edb293_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_max_bytes_8c41edb293_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_max_bytes_8c41edb293_loop_paths = "/sys/class/bdi/7:16/max_bytes"
+dev_attr_max_bytes_8c41edb293_loop_paths = "/sys/class/bdi/*/max_bytes"
 
 syz_write_attr_fd$dev_attr_max_bytes_8c41edb293_loop(dev_attr ptr[in, glob[dev_attr_max_bytes_8c41edb293_loop_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf], fd fd_loop)
 
-dev_attr_strict_limit_df67223c86_def_blk_fops_fs_paths = "/sys/class/bdi/11:0/strict_limit"
+dev_attr_strict_limit_df67223c86_def_blk_fops_fs_paths = "/sys/class/bdi/*/strict_limit"
 
 syz_write_attr_fd$dev_attr_strict_limit_df67223c86_def_blk_fops_fs(dev_attr ptr[in, glob[dev_attr_strict_limit_df67223c86_def_blk_fops_fs_paths]], buf ptr[in, fmtnopad[dec, int64[0:1]]], len bytesize[buf], fd fd_def_blk_fops_fs)
 
-dev_attr_strict_limit_df67223c86_loop_paths = "/sys/class/bdi/7:16/strict_limit"
+dev_attr_strict_limit_df67223c86_loop_paths = "/sys/class/bdi/*/strict_limit"
 
 syz_write_attr_fd$dev_attr_strict_limit_df67223c86_loop(dev_attr ptr[in, glob[dev_attr_strict_limit_df67223c86_loop_paths]], buf ptr[in, fmtnopad[dec, int64[0:1]]], len bytesize[buf], fd fd_loop)
 
@@ -8075,7 +8075,7 @@ syz_write_attr$attr_ctl_info_panic_on_ue_5dc1cc3820(dev_attr ptr[in, glob[attr_c
 
 attr_ctl_info_poll_msec_07b10c6c1a_paths = "/sys/devices/system/edac/*/poll_msec"
 
-syz_write_attr$attr_ctl_info_poll_msec_07b10c6c1a(dev_attr ptr[in, glob[attr_ctl_info_poll_msec_07b10c6c1a_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
+syz_write_attr$attr_ctl_info_poll_msec_07b10c6c1a(dev_attr ptr[in, glob[attr_ctl_info_poll_msec_07b10c6c1a_paths]], buf ptr[in, fmtnopad[dec, int64[1:9223372036854775807]]], len bytesize[buf])
 
 dev_attr_fn_lock_d1fafdfd0a_paths = "/sys/bus/hid/devices/*/fn_lock"
 
@@ -8125,17 +8125,17 @@ param_ishtp_use_dma_d57106b850_paths = "/sys/module/*/parameters/ishtp_use_dma"
 
 syz_write_attr$param_ishtp_use_dma_d57106b850(dev_attr ptr[in, glob[param_ishtp_use_dma_d57106b850_paths]], buf ptr[in, fmtnopad[dec_signed, int32]], len bytesize[buf])
 
-dev_attr_length_6b9106d009_paths = "/sys/bus/iio/devices/iio:device*/buffer/length"
+dev_attr_length_6b9106d009_paths = "/sys/bus/iio/devices/*/buffer/length"
 
 syz_write_attr$dev_attr_length_6b9106d009(dev_attr ptr[in, glob[dev_attr_length_6b9106d009_paths]], buf ptr[in, fmtnopad[dec,int64]], len bytesize[buf])
 
 dev_attr_enable_e7eea99346_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_enable_e7eea99346_paths = "/sys/bus/iio/devices/iio:device*/buffer/enable"
+dev_attr_enable_e7eea99346_paths = "/sys/bus/iio/devices/*/buffer/enable"
 
 syz_write_attr$dev_attr_enable_e7eea99346(dev_attr ptr[in, glob[dev_attr_enable_e7eea99346_paths]], buf ptr[in, string[dev_attr_enable_e7eea99346_vals]], len bytesize[buf])
 
-dev_attr_watermark_46c4b587b6_paths = "/sys/bus/iio/devices/iio:device*/buffer/watermark"
+dev_attr_watermark_46c4b587b6_paths = "/sys/bus/iio/devices/*/buffer/watermark"
 
 syz_write_attr$dev_attr_watermark_46c4b587b6(dev_attr ptr[in, glob[dev_attr_watermark_46c4b587b6_paths]], buf ptr[in, fmtnopad[dec,int64]], len bytesize[buf])
 
@@ -8898,7 +8898,7 @@ syz_write_attr$param_ignoreled_d42afdea86(dev_attr ptr[in, glob[param_ignoreled_
 
 dev_attr_current_timestamp_clock_1de0caef92_vals = "realtime", "monotonic", "monotonic_raw", "realtime_coarse", "monotonic_coarse", "boottime", "tai"
 
-dev_attr_current_timestamp_clock_1de0caef92_paths = "/sys/bus/iio/devices/iio:device*/current_timestamp_clock"
+dev_attr_current_timestamp_clock_1de0caef92_paths = "/sys/bus/iio/devices/*/current_timestamp_clock"
 
 syz_write_attr$dev_attr_current_timestamp_clock_1de0caef92(dev_attr ptr[in, glob[dev_attr_current_timestamp_clock_1de0caef92_paths]], buf ptr[in, string[dev_attr_current_timestamp_clock_1de0caef92_vals]], len bytesize[buf])
 
@@ -8982,11 +8982,11 @@ dev_attr_simplecmd_4a15ebf7db_values {
         subcmd  fmtnopad[dec_signed, int32]
 } [packed]
 
-dev_attr_simplecmd_4a15ebf7db_paths = "/sys/devices/platform/INT34D2:*/simplecmd"
+dev_attr_simplecmd_4a15ebf7db_paths = "/sys/devices/platform/*/simplecmd"
 
 syz_write_attr$dev_attr_simplecmd_4a15ebf7db(dev_attr ptr[in, glob[dev_attr_simplecmd_4a15ebf7db_paths]], buf ptr[in, dev_attr_simplecmd_4a15ebf7db_values], len bytesize[buf])
 
-dev_attr_northpeak_005b9865bd_paths = "/sys/devices/platform/INT34D2:*/northpeak"
+dev_attr_northpeak_005b9865bd_paths = "/sys/devices/platform/*/northpeak"
 
 syz_write_attr$dev_attr_northpeak_005b9865bd(dev_attr ptr[in, glob[dev_attr_northpeak_005b9865bd_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 
@@ -9072,7 +9072,7 @@ dev_attr_kbd_rgb_mode_e1e05cd379_values {
         speed   fmtnopad[dec_signed, int32]
 } [packed]
 
-dev_attr_kbd_rgb_mode_e1e05cd379_paths = "/sys/class/leds/asus::kbd_backlight/kbd_rgb_mode"
+dev_attr_kbd_rgb_mode_e1e05cd379_paths = "/sys/class/leds/*/kbd_rgb_mode"
 
 syz_write_attr$dev_attr_kbd_rgb_mode_e1e05cd379(dev_attr ptr[in, glob[dev_attr_kbd_rgb_mode_e1e05cd379_paths]], buf ptr[in, dev_attr_kbd_rgb_mode_e1e05cd379_values], len bytesize[buf])
 
@@ -9088,7 +9088,7 @@ dev_attr_kbd_rgb_state_913e6874d8_values {
         shutdown        fmtnopad[dec_signed, int32]
 } [packed]
 
-dev_attr_kbd_rgb_state_913e6874d8_paths = "/sys/class/leds/asus::kbd_backlight/kbd_rgb_state"
+dev_attr_kbd_rgb_state_913e6874d8_paths = "/sys/class/leds/*/kbd_rgb_state"
 
 syz_write_attr$dev_attr_kbd_rgb_state_913e6874d8(dev_attr ptr[in, glob[dev_attr_kbd_rgb_state_913e6874d8_paths]], buf ptr[in, dev_attr_kbd_rgb_state_913e6874d8_values], len bytesize[buf])
 
@@ -9296,13 +9296,13 @@ syz_write_attr$dev_attr_usb2_lpm_besl_5af6fdbf5a(dev_attr ptr[in, glob[dev_attr_
 
 dev_attr_authorized_eeac7f7829_usbdev_file_operations_usb_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_authorized_eeac7f7829_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/1-0:1.0/authorized"
+dev_attr_authorized_eeac7f7829_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/*/authorized"
 
 syz_write_attr_fd$dev_attr_authorized_eeac7f7829_usbdev_file_operations_usb(dev_attr ptr[in, glob[dev_attr_authorized_eeac7f7829_usbdev_file_operations_usb_paths]], buf ptr[in, string[dev_attr_authorized_eeac7f7829_usbdev_file_operations_usb_vals]], len bytesize[buf], fd fd_usbdev_file_operations_usb)
 
 dev_attr_authorized_eeac7f7829_usbfs_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_authorized_eeac7f7829_usbfs_paths = "/sys/bus/usb/devices/41-0:1.0/authorized"
+dev_attr_authorized_eeac7f7829_usbfs_paths = "/sys/bus/usb/devices/*/authorized"
 
 syz_write_attr_fd$dev_attr_authorized_eeac7f7829_usbfs(dev_attr ptr[in, glob[dev_attr_authorized_eeac7f7829_usbfs_paths]], buf ptr[in, string[dev_attr_authorized_eeac7f7829_usbfs_vals]], len bytesize[buf], fd fd_usbfs)
 
@@ -9336,13 +9336,13 @@ syz_write_attr_fd$dev_attr_interface_authorized_default_ca88c0502e_usbfs(dev_att
 
 dev_attr_interface_authorized_7100fde126_usbdev_file_operations_usb_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_interface_authorized_7100fde126_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/usb1/1-0:1.0/authorized"
+dev_attr_interface_authorized_7100fde126_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/usb1/*/authorized"
 
 syz_write_attr_fd$dev_attr_interface_authorized_7100fde126_usbdev_file_operations_usb(dev_attr ptr[in, glob[dev_attr_interface_authorized_7100fde126_usbdev_file_operations_usb_paths]], buf ptr[in, string[dev_attr_interface_authorized_7100fde126_usbdev_file_operations_usb_vals]], len bytesize[buf], fd fd_usbdev_file_operations_usb)
 
 dev_attr_interface_authorized_7100fde126_usbfs_vals = "0", "1", "y", "Y", "n", "N", "t", "T", "f", "F", "on", "off"
 
-dev_attr_interface_authorized_7100fde126_usbfs_paths = "/sys/bus/usb/devices/usb41/41-0:1.0/authorized"
+dev_attr_interface_authorized_7100fde126_usbfs_paths = "/sys/bus/usb/devices/usb41/*/authorized"
 
 syz_write_attr_fd$dev_attr_interface_authorized_7100fde126_usbfs(dev_attr ptr[in, glob[dev_attr_interface_authorized_7100fde126_usbfs_paths]], buf ptr[in, string[dev_attr_interface_authorized_7100fde126_usbfs_vals]], len bytesize[buf], fd fd_usbfs)
 
@@ -9406,11 +9406,11 @@ syz_write_attr$getattr_timeout_msecs_attribute_7320216e4b(dev_attr ptr[in, glob[
 
 readahead_count_attribute_747f3afd73_paths = "/sys/fs/orangefs/readahead_count"
 
-syz_write_attr$readahead_count_attribute_747f3afd73(dev_attr ptr[in, glob[readahead_count_attribute_747f3afd73_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$readahead_count_attribute_747f3afd73(dev_attr ptr[in, glob[readahead_count_attribute_747f3afd73_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 readahead_size_attribute_8721669be1_paths = "/sys/fs/orangefs/readahead_size"
 
-syz_write_attr$readahead_size_attribute_8721669be1(dev_attr ptr[in, glob[readahead_size_attribute_8721669be1_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$readahead_size_attribute_8721669be1(dev_attr ptr[in, glob[readahead_size_attribute_8721669be1_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 readahead_count_size_attribute_87e4cc75c5_values {
         a       fmtnopad[dec, int32]
@@ -9424,7 +9424,7 @@ syz_write_attr$readahead_count_size_attribute_87e4cc75c5(dev_attr ptr[in, glob[r
 
 readahead_readcnt_attribute_b3f7232276_paths = "/sys/fs/orangefs/readahead_readcnt"
 
-syz_write_attr$readahead_readcnt_attribute_b3f7232276(dev_attr ptr[in, glob[readahead_readcnt_attribute_b3f7232276_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$readahead_readcnt_attribute_b3f7232276(dev_attr ptr[in, glob[readahead_readcnt_attribute_b3f7232276_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 perf_counter_reset_attribute_7190b71ae6_vals = 0, 1
 
@@ -9434,15 +9434,15 @@ syz_write_attr$perf_counter_reset_attribute_7190b71ae6(dev_attr ptr[in, glob[per
 
 perf_history_size_attribute_c66a176386_paths = "/sys/fs/orangefs/perf_history_size"
 
-syz_write_attr$perf_history_size_attribute_c66a176386(dev_attr ptr[in, glob[perf_history_size_attribute_c66a176386_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$perf_history_size_attribute_c66a176386(dev_attr ptr[in, glob[perf_history_size_attribute_c66a176386_paths]], buf ptr[in, fmtnopad[dec,int32[1:2147483647]]], len bytesize[buf])
 
 perf_time_interval_secs_attribute_53fed0e7e0_paths = "/sys/fs/orangefs/perf_time_interval_secs"
 
-syz_write_attr$perf_time_interval_secs_attribute_53fed0e7e0(dev_attr ptr[in, glob[perf_time_interval_secs_attribute_53fed0e7e0_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$perf_time_interval_secs_attribute_53fed0e7e0(dev_attr ptr[in, glob[perf_time_interval_secs_attribute_53fed0e7e0_paths]], buf ptr[in, fmtnopad[dec,int32[1:2147483647]]], len bytesize[buf])
 
 acache_hard_limit_attribute_c271b29c0f_paths = "/sys/fs/orangefs/acache/hard_limit"
 
-syz_write_attr$acache_hard_limit_attribute_c271b29c0f(dev_attr ptr[in, glob[acache_hard_limit_attribute_c271b29c0f_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$acache_hard_limit_attribute_c271b29c0f(dev_attr ptr[in, glob[acache_hard_limit_attribute_c271b29c0f_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 acache_reclaim_percent_attribute_335b237d3b_paths = "/sys/fs/orangefs/acache/reclaim_percentage"
 
@@ -9450,15 +9450,15 @@ syz_write_attr$acache_reclaim_percent_attribute_335b237d3b(dev_attr ptr[in, glob
 
 acache_soft_limit_attribute_8c9deb21d1_paths = "/sys/fs/orangefs/acache/soft_limit"
 
-syz_write_attr$acache_soft_limit_attribute_8c9deb21d1(dev_attr ptr[in, glob[acache_soft_limit_attribute_8c9deb21d1_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$acache_soft_limit_attribute_8c9deb21d1(dev_attr ptr[in, glob[acache_soft_limit_attribute_8c9deb21d1_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 acache_timeout_msecs_attribute_9cb590b6e1_paths = "/sys/fs/orangefs/acache/timeout_msecs"
 
-syz_write_attr$acache_timeout_msecs_attribute_9cb590b6e1(dev_attr ptr[in, glob[acache_timeout_msecs_attribute_9cb590b6e1_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$acache_timeout_msecs_attribute_9cb590b6e1(dev_attr ptr[in, glob[acache_timeout_msecs_attribute_9cb590b6e1_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 capcache_hard_limit_attribute_9ec1a767c1_paths = "/sys/fs/orangefs/capcache/hard_limit"
 
-syz_write_attr$capcache_hard_limit_attribute_9ec1a767c1(dev_attr ptr[in, glob[capcache_hard_limit_attribute_9ec1a767c1_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$capcache_hard_limit_attribute_9ec1a767c1(dev_attr ptr[in, glob[capcache_hard_limit_attribute_9ec1a767c1_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 capcache_reclaim_percent_attribute_6a19c6bb5c_paths = "/sys/fs/orangefs/capcache/reclaim_percentage"
 
@@ -9466,15 +9466,15 @@ syz_write_attr$capcache_reclaim_percent_attribute_6a19c6bb5c(dev_attr ptr[in, gl
 
 capcache_soft_limit_attribute_08501c1e57_paths = "/sys/fs/orangefs/capcache/soft_limit"
 
-syz_write_attr$capcache_soft_limit_attribute_08501c1e57(dev_attr ptr[in, glob[capcache_soft_limit_attribute_08501c1e57_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$capcache_soft_limit_attribute_08501c1e57(dev_attr ptr[in, glob[capcache_soft_limit_attribute_08501c1e57_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 capcache_timeout_secs_attribute_9d5882b883_paths = "/sys/fs/orangefs/capcache/timeout_secs"
 
-syz_write_attr$capcache_timeout_secs_attribute_9d5882b883(dev_attr ptr[in, glob[capcache_timeout_secs_attribute_9d5882b883_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$capcache_timeout_secs_attribute_9d5882b883(dev_attr ptr[in, glob[capcache_timeout_secs_attribute_9d5882b883_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 ccache_hard_limit_attribute_acbc672d77_paths = "/sys/fs/orangefs/ccache/hard_limit"
 
-syz_write_attr$ccache_hard_limit_attribute_acbc672d77(dev_attr ptr[in, glob[ccache_hard_limit_attribute_acbc672d77_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$ccache_hard_limit_attribute_acbc672d77(dev_attr ptr[in, glob[ccache_hard_limit_attribute_acbc672d77_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 ccache_reclaim_percent_attribute_fd0daa7bb8_paths = "/sys/fs/orangefs/ccache/reclaim_percentage"
 
@@ -9482,15 +9482,15 @@ syz_write_attr$ccache_reclaim_percent_attribute_fd0daa7bb8(dev_attr ptr[in, glob
 
 ccache_soft_limit_attribute_c97be70f61_paths = "/sys/fs/orangefs/ccache/soft_limit"
 
-syz_write_attr$ccache_soft_limit_attribute_c97be70f61(dev_attr ptr[in, glob[ccache_soft_limit_attribute_c97be70f61_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$ccache_soft_limit_attribute_c97be70f61(dev_attr ptr[in, glob[ccache_soft_limit_attribute_c97be70f61_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 ccache_timeout_secs_attribute_81550d5315_paths = "/sys/fs/orangefs/ccache/timeout_secs"
 
-syz_write_attr$ccache_timeout_secs_attribute_81550d5315(dev_attr ptr[in, glob[ccache_timeout_secs_attribute_81550d5315_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$ccache_timeout_secs_attribute_81550d5315(dev_attr ptr[in, glob[ccache_timeout_secs_attribute_81550d5315_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 ncache_hard_limit_attribute_cb460de04f_paths = "/sys/fs/orangefs/ncache/hard_limit"
 
-syz_write_attr$ncache_hard_limit_attribute_cb460de04f(dev_attr ptr[in, glob[ncache_hard_limit_attribute_cb460de04f_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$ncache_hard_limit_attribute_cb460de04f(dev_attr ptr[in, glob[ncache_hard_limit_attribute_cb460de04f_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 ncache_reclaim_percent_attribute_c52febcc31_paths = "/sys/fs/orangefs/ncache/reclaim_percentage"
 
@@ -9498,11 +9498,11 @@ syz_write_attr$ncache_reclaim_percent_attribute_c52febcc31(dev_attr ptr[in, glob
 
 ncache_soft_limit_attribute_12e6faa15d_paths = "/sys/fs/orangefs/ncache/soft_limit"
 
-syz_write_attr$ncache_soft_limit_attribute_12e6faa15d(dev_attr ptr[in, glob[ncache_soft_limit_attribute_12e6faa15d_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$ncache_soft_limit_attribute_12e6faa15d(dev_attr ptr[in, glob[ncache_soft_limit_attribute_12e6faa15d_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 ncache_timeout_msecs_attribute_411ea3d569_paths = "/sys/fs/orangefs/ncache/timeout_msecs"
 
-syz_write_attr$ncache_timeout_msecs_attribute_411ea3d569(dev_attr ptr[in, glob[ncache_timeout_msecs_attribute_411ea3d569_paths]], buf ptr[in, fmtnopad[dec,int32]], len bytesize[buf])
+syz_write_attr$ncache_timeout_msecs_attribute_411ea3d569(dev_attr ptr[in, glob[ncache_timeout_msecs_attribute_411ea3d569_paths]], buf ptr[in, fmtnopad[dec,int32[0:2147483647]]], len bytesize[buf])
 
 param_default_version_7b40549d26_paths = "/sys/module/*/parameters/default_version"
 
@@ -9875,13 +9875,13 @@ syz_write_attr$dev_attr_pm_qos_latency_tolerance_us_364c473661(dev_attr ptr[in, 
 
 dev_attr_pm_qos_no_power_off_65ad529e27_usbdev_file_operations_usb_vals = 0, 1
 
-dev_attr_pm_qos_no_power_off_65ad529e27_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/1-0:1.0/usb1-port1/power/pm_qos_no_power_off"
+dev_attr_pm_qos_no_power_off_65ad529e27_usbdev_file_operations_usb_paths = "/sys/bus/usb/devices/*/usb1-port1/power/pm_qos_no_power_off"
 
 syz_write_attr_fd$dev_attr_pm_qos_no_power_off_65ad529e27_usbdev_file_operations_usb(dev_attr ptr[in, glob[dev_attr_pm_qos_no_power_off_65ad529e27_usbdev_file_operations_usb_paths]], buf ptr[in, fmtnopad[dec,flags[dev_attr_pm_qos_no_power_off_65ad529e27_usbdev_file_operations_usb_vals]]], len bytesize[buf], fd fd_usbdev_file_operations_usb)
 
 dev_attr_pm_qos_no_power_off_65ad529e27_usbfs_vals = 0, 1
 
-dev_attr_pm_qos_no_power_off_65ad529e27_usbfs_paths = "/sys/bus/usb/devices/41-0:1.0/usb41-port1/power/pm_qos_no_power_off"
+dev_attr_pm_qos_no_power_off_65ad529e27_usbfs_paths = "/sys/bus/usb/devices/*/usb41-port1/power/pm_qos_no_power_off"
 
 syz_write_attr_fd$dev_attr_pm_qos_no_power_off_65ad529e27_usbfs(dev_attr ptr[in, glob[dev_attr_pm_qos_no_power_off_65ad529e27_usbfs_paths]], buf ptr[in, fmtnopad[dec,flags[dev_attr_pm_qos_no_power_off_65ad529e27_usbfs_vals]]], len bytesize[buf], fd fd_usbfs)
 
@@ -10177,11 +10177,11 @@ cip_attr_val_5d454b90a9_paths = "/sys/class/pvrusb2/*/ctl_*/cur_val"
 
 syz_write_attr$cip_attr_val_5d454b90a9(dev_attr ptr[in, glob[cip_attr_val_5d454b90a9_paths]], buf ptr[in, string], len bytesize[buf])
 
-dev_attr_addr_aac8d7472e_paths = "/sys/devices/platform/INT34D3:*/addr"
+dev_attr_addr_aac8d7472e_paths = "/sys/devices/platform/*/addr"
 
 syz_write_attr$dev_attr_addr_aac8d7472e(dev_attr ptr[in, glob[dev_attr_addr_aac8d7472e_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 
-dev_attr_val_80e3e62641_paths = "/sys/devices/platform/INT34D3:*/val"
+dev_attr_val_80e3e62641_paths = "/sys/devices/platform/*/val"
 
 syz_write_attr$dev_attr_val_80e3e62641(dev_attr ptr[in, glob[dev_attr_val_80e3e62641_paths]], buf ptr[in, fmtnopad[dec, int64]], len bytesize[buf])
 

@@ -1,0 +1,15 @@
+# requires: manual (a generated GFS2 image, CAP_SYS_ADMIN, and a disposable guest)
+# Identity target: the mounted gfs2 superblock (sdp/sb) == /sys/fs/gfs2/*.
+# The sysfs callbacks are intentionally followed by an explicit unmount. To
+# exercise the lore race, run the callback write and umount2 in parallel; the
+# final writes cover the post-removal/rollback observation path.
+r0 = syz_mount_image$gfs2(&AUTO='gfs2\x00', &AUTO='./gfs2\x00', 0x0, &AUTO, 0x0, AUTO, &AUTO)
+syz_write_attr$gfs2_attr_quota_refresh_user_6d7ef2faf6(&AUTO='/sys/fs/gfs2/*/quota_refresh_user\x00', &AUTO=0x0, AUTO)
+syz_write_attr$gfs2_attr_quota_refresh_group_eff1d12d67(&AUTO='/sys/fs/gfs2/*/quota_refresh_group\x00', &AUTO=0x0, AUTO)
+syz_write_attr$gfs2_attr_statfs_sync_0736921df1(&AUTO='/sys/fs/gfs2/*/statfs_sync\x00', &AUTO=0x1, AUTO)
+syz_write_attr$gfs2_attr_quota_sync_b2f947ca8d(&AUTO='/sys/fs/gfs2/*/quota_sync\x00', &AUTO=0x1, AUTO)
+syz_write_attr$gfs2_attr_demote_rq_c88ae39f84(&AUTO='/sys/fs/gfs2/*/demote_rq\x00', &AUTO={0x1, ':', 0x0, ' ', 'PR'}, AUTO)
+umount2(&AUTO='./gfs2\x00', 0x0)
+syz_write_attr$gfs2_attr_quota_sync_b2f947ca8d(&AUTO='/sys/fs/gfs2/*/quota_sync\x00', &AUTO=0x1, AUTO)
+syz_write_attr$gfs2_attr_statfs_sync_0736921df1(&AUTO='/sys/fs/gfs2/*/statfs_sync\x00', &AUTO=0x1, AUTO)
+

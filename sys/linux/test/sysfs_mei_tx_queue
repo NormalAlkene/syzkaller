@@ -1,0 +1,14 @@
+# requires: manual (a registered MEI device at /dev/mei0)
+# Identity target (manual binding): /dev/mei0 and /sys/class/mei/mei0/tx_queue_limit.
+# The program uses /dev/mei# plus the generated sysfs glob; replace/check both
+# with the same device number before a hardware run.
+# MEI open/read/write/release and the sysfs store all use mei_device->device_lock.
+# The write is intentionally attempted both before and after the sysfs limit update;
+# without a valid FW-client connection the kernel is expected to reject it.
+r0 = syz_open_dev$mei(&AUTO='/dev/mei#\x00', 0x0, 0x2)
+write$mei(r0, &AUTO, 0x20)
+poll$mei(&AUTO=[{r0, 0x5, 0x0}], 0x1, 0x0)
+syz_write_attr$dev_attr_tx_queue_limit_3d9178b9e9(&AUTO='/sys/class/mei/mei*/tx_queue_limit\x00', &AUTO=0x1e, AUTO)
+write$mei(r0, &AUTO, 0x20)
+read$mei(r0, &AUTO, 0x100)
+close(r0)

@@ -1,0 +1,8 @@
+# requires: manual (an rfkill device and CAP_NET_ADMIN)
+# Identity target: rfkill*/soft and /dev/rfkill change events share rfkill_state.
+r0 = openat$auto_rfkill_fops_core(0xffffffffffffff9c, &AUTO='/dev/rfkill\x00', 0x2, 0x0)
+syz_write_attr$dev_attr_soft_6ec5d46765(&AUTO='/sys/class/rfkill/rfkill*/soft\x00', &AUTO=0x1, AUTO)
+write$auto_rfkill_fops_core(r0, &AUTO, 0x10)
+read$auto_rfkill_fops_core(r0, &AUTO, 0x10)
+syz_write_attr$dev_attr_soft_6ec5d46765(&AUTO='/sys/class/rfkill/rfkill*/soft\x00', &AUTO=0x0, AUTO)
+close(r0)

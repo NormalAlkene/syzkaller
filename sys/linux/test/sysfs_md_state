@@ -1,0 +1,14 @@
+# requires: manual
+# The md node is created by the legacy ioctl path; the sysfs writes target the
+# same array name. array_state=clear is intentionally a deletion/lifetime edge.
+mknodat$md(AUTO, &AUTO='./md0\x00', AUTO, 0x0)
+r0 = openat$md_node(AUTO, &AUTO='./md0\x00', 0x2, AUTO)
+ioctl$SET_ARRAY_INFO(r0, AUTO, &AUTO={0x0, 0x5a, AUTO, 0x0, 0x5, 0x800, AUTO, 0x3, AUTO, 0x0, AUTO, 0x1, AUTO, AUTO, AUTO, AUTO, 0x2, 0x10000})
+ioctl$ADD_NEW_DISK(r0, AUTO, &AUTO={0x0, {AUTO, 0x0}, 0x0, 0x6})
+ioctl$ADD_NEW_DISK(r0, AUTO, &AUTO={0x1, {AUTO, 0x1}, 0x1, 0x6})
+ioctl$RUN_ARRAY(r0, AUTO, &AUTO={AUTO, AUTO, AUTO})
+syz_write_attr$md_array_state_be3aae42f0(&AUTO='/sys/block/md0/md/array_state\x00', &AUTO='readonly\x00', AUTO)
+ioctl$RUN_ARRAY(r0, AUTO, &AUTO={AUTO, AUTO, AUTO})
+syz_write_attr$md_array_state_be3aae42f0(&AUTO='/sys/block/md0/md/array_state\x00', &AUTO='inactive\x00', AUTO)
+ioctl$STOP_ARRAY(r0, AUTO, AUTO)
+syz_write_attr$md_array_state_be3aae42f0(&AUTO='/sys/block/md0/md/array_state\x00', &AUTO='clear\x00', AUTO)
